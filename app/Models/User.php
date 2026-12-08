@@ -20,7 +20,15 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+
+    // Fungsi untuk memeriksa apakah pengguna memiliki peran sebagai admin
+    public function isAdmin(): bool
+    {
+        // Mengembalikan true jika peran pengguna adalah 'admin', sebaliknya false
+        return $this->role === 'admin';
+    }
 
     // Kolom-kolom yang harus disembunyikan saat model diubah menjadi array atau JSON
     protected $hidden = [

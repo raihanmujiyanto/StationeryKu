@@ -16,14 +16,37 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('user.katalog') }}">Katalog</a></li>
                     </ul>
 
-                    <form class="d-flex">
-                        <!-- Cart button -->
-                        <button class="btn btn-outline-dark" type="submit">
-                            <i class="bi-cart-fill me-1"></i>
-                            Cart
-                            <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
-                        </button>
-                    </form>
+                    <div class="d-flex align-items-center">
+                    <!-- unregistered users -->
+                    @guest
+                        <a href="{{ route('login') }}" class="btn btn-outline-dark btn-sm me-2">Sign In</a>
+                        <a href="{{ route('register') }}" class="btn btn-dark btn-sm me-2">Sign Up</a>
+                    @endguest
+
+                    <!-- registered users -->
+                    @auth
+                    <!-- user -->
+                        @if (Auth::user()->isAdmin())
+                            <!-- admin -->
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-dark btn-sm me-2">Admin</a>
+                        @else
+                            <!-- cart user -->
+                            <a href="{{ route('user.keranjang') }}" class="btn btn-outline-dark btn-sm me-2">
+                                <i class="bi bi-cart-fill me-1"></i> Keranjang Saya
+                            </a>
+                            <!-- message -->
+                            <span class="me-3 fw-semibold">
+                                Halo, {{ Str::before(Auth::user()->name, ' ') }}
+                            </span>
+                        @endif
+
+                        <!-- logout -->
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-danger btn-sm me-2">Logout</button>
+                        </form>
+                    @endauth
+                </div>
                 </div>
             </div>
         </nav>

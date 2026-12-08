@@ -125,8 +125,6 @@
                             </div>
                         </div>
                     </div>
-
-    </div>
 @endsection
 
 <!-- untuk script -->

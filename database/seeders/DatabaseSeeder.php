@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
     {
         // Memanggil seeder KategoriProdukSeeder dan ProdukSeeder untuk mengisi data awal
         $this->call([
+            UserSeeder::class,
             KategoriProdukSeeder::class,
             ProdukSeeder::class,
         ]);

@@ -21,4 +21,11 @@ class HomeController extends Controller
         // untuk mennampilkan halaman katalog produk, dan mengirim data produk ke view katalog
         return view('user.produk.katalog', compact('produk'));
     }
+
+    // fungsi untuk menampilkan halaman keranjang belanja
+    public function keranjang()
+    {
+        // untuk menampilkan halaman keranjang belanja 
+        return view('user.keranjang');
+    }
 }

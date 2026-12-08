@@ -42,6 +42,14 @@
             <span>Data Kategori</span>
         </a>
     </li>
+    
+    <!-- Nav Item - Data Pengguna -->
+    <li class="nav-item {{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}">
+    <a class="nav-link" href="{{ route('admin.pengguna.index') }}">
+        <i class="fas fa-fw fa-users"></i>
+        <span>Data Pengguna</span>
+    </a>
+</li>
     <!-- Divider -->
     <hr class="sidebar-divider d-none d-md-block">
 
