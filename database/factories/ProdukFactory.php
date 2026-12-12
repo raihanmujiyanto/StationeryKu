@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\KategoriProduk;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+// Mendefinisikan factory untuk model Produk
 class ProdukFactory extends Factory
 {
     // Mendefinisikan model yang digunakan oleh factory ini

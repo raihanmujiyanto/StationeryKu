@@ -51,7 +51,7 @@ class ProdukController extends Controller
         ->with('success', 'Produk berhasil ditambahkan.');
     }
 
-    // fungsu untuk memvalidasi data produk yang dikirim dari form tambah atau edit produk
+    // fungsi untuk memvalidasi data produk yang dikirim dari form tambah atau edit produk
     private function validasi(Request $request, ?Produk $produk = null): array
     {
         // aturan validasi untuk kode produk, memastikan unik kecuali untuk produk yang sedang diedit
@@ -91,12 +91,14 @@ class ProdukController extends Controller
         return $data;
     }
 
+    // fungsi untuk menampilkan halaman detail produk
     public function show(Produk $produk)
     {
         // mengirim data produk ke view show-produk admin
         return view('admin.produk.show', compact('produk'));
     }
 
+    // fungsi untuk menampilkan halaman form edit produk
     public function edit(Produk $produk)
     {
         // untuk menampilkan halaman form edit produk, mengambil data kategori produk untuk dropdown
@@ -106,6 +108,7 @@ class ProdukController extends Controller
         return view('admin.produk.edit', compact('produk', 'kategori'));
     }
 
+    // fungsi untuk memperbarui data produk di database
     public function update(Request $request, Produk $produk)
     {
         // memvalidasi data yang dikirim dari form edit produk
@@ -127,6 +130,7 @@ class ProdukController extends Controller
             ->with('success', 'Data produk berhasil diperbarui.');
     }
 
+    // fungsi untuk menghapus produk dari database
     public function destroy(Produk $produk)
     {
         // menghapus gambar produk dari storage jika ada
@@ -141,6 +145,7 @@ class ProdukController extends Controller
     // fungsi untuk menghapus gambar produk dari storage
     private function hapusGambar(Produk $produk): void
     {
+        // memeriksa apakah produk memiliki gambar yang tersimpan, jika ada, menghapusnya dari storage publik
         if ($produk->gambar) {
             Storage::disk('public')->delete($produk->gambar);
         }

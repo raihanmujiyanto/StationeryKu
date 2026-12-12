@@ -25,10 +25,6 @@
         <!-- Page Content -->
         @yield('content')
 
-        <!-- Footer-->
-        <footer class="py-5 bg-dark">
-            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; StationeryKu 2026</p></div>
-        </footer>
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
@@ -37,6 +33,11 @@
         <!-- Cart Store & Alpine.js -->
         <script src="{{ asset('assetsUser/js/cart.js') }}"></script>
         <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        <!-- Footer-->
+        <footer class="py-5 bg-dark">
+            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; StationeryKu 2026</p></div>
+        </footer>
+ 
 
         <!-- Custom scripts -->
         @stack('scripts')

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+// Model User yang mewakili tabel 'users' dalam database
 class User extends Authenticatable
 {
     // use HasFactory, Notifiable; trait untuk memudahkan pembuatan factory model dan notifikasi

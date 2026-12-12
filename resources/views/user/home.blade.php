@@ -41,6 +41,7 @@
                                 <!-- Product actions-->
                                 <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
                                 <div class="d-grid gap-2">
+                                    <!-- Add to Cart Button -->
                                     <button type="button"
                                             class="btn btn-dark btn-sm"
                                             @click="$store.cart.add({

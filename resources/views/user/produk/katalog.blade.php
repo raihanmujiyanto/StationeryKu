@@ -13,10 +13,12 @@
                 <!-- Product Cards -->
                 @forelse ($produk as $item)
                         <div class="col mb-5">
+                            <!-- Product Image -->
                             <div class="card h-100">
                                 <img class="card-img-top"
                                 src="{{ $item->gambar_url }}"
                                 alt="{{ $item->nama }}" />
+                                <!-- Product Info -->
                                 <div class="card-body p-4">
                                     <div class="text-center">
                                         <!-- Category Badge -->
@@ -31,6 +33,24 @@
                                                 <span class="badge bg-danger">Habis</span>
                                             @endif
                                         </div>
+                                    </div>
+
+                                    <!-- Add to Cart Button -->
+                                    <div class="text-center mt-3">
+                                        @if ($item->stok > 0)
+                                        <button class="btn btn-dark" @click="$store.cart.add({
+                                            id: {{ $item->id }},
+                                            nama: @js($item->nama),
+                                            harga: {{ (int) $item->harga }},
+                                            gambar: @js($item->gambar_url)
+                                        })">
+                                            <i class="bi bi-cart-plus me-1"></i> Tambah ke Keranjang
+                                        </button>
+                                        @else
+                                        <button class="btn btn-secondary" disabled>
+                                            <i class="bi bi-cart-x"></i> Habis
+                                        </button>
+                                        @endif
                                     </div>
                                 </div>
                             </div>

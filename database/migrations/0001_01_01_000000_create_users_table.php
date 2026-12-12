@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Mendefinisikan migrasi untuk membuat tabel users, password_reset_tokens, dan sessions
 return new class extends Migration
 {
     // Mendefinisikan migrasi untuk membuat tabel users, password_reset_tokens, dan sessions

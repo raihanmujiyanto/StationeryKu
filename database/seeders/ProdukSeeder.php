@@ -46,7 +46,7 @@ class ProdukSeeder extends Seeder
             'gambar'             => null,
         ]);
 
-        // 2) Data dummy: 15 produk acak dibuat menggunakan factory
+        // 2) Data dummy tambahan: 15 produk acak dibuat menggunakan factory
         Produk::factory()->count(15)->create();
     }
 }
