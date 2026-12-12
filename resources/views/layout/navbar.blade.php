@@ -33,6 +33,10 @@
                             <!-- cart user -->
                             <a href="{{ route('user.keranjang') }}" class="btn btn-outline-dark btn-sm me-2">
                                 <i class="bi bi-cart-fill me-1"></i> Keranjang Saya
+                                <span class="badge bg-danger rounded-pill" 
+                                x-text="$store.cart.quantity"
+                                x-show="$store.cart.quantity > 0"
+                                </span>
                             </a>
                             <!-- message -->
                             <span class="me-3 fw-semibold">

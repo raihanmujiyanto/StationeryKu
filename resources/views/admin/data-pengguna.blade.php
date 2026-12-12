@@ -1,5 +1,6 @@
 @extends('layout.admin')
 
+<!-- Title -->
 @section('title', 'Data Pengguna - Admin StationeryKu')
 
 @section('content')

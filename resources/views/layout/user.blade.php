@@ -18,7 +18,7 @@
         @stack('styles')
     </head>
 
-    <body>
+    <body x-data="cartStore()" x-init="initCart()">
         <!-- Navigation -->
         @include('layout.navbar')
 
@@ -33,6 +33,10 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
         <script src="{{ asset ('assetsUser/js/scripts.js') }}"></script>
+        <!-- Alpine.js -->
+        <!-- Cart Store & Alpine.js -->
+        <script src="{{ asset('assetsUser/js/cart.js') }}"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
         <!-- Custom scripts -->
         @stack('scripts')
